@@ -1,5 +1,7 @@
 # Results
 
+The [Rattle extension](RATTLE_RESULTS.md), dated December 19, 2026, adds Rattle to the historical comparison, including a formal-verification supplement. The October results below remain the original measured observations.
+
 These are descriptive observations from the October 26–27, 2026 experiment. Source: archived raw JSON, with the retained Summary used as a cross-check. Runtime repetitions reuse generated programs; they do not estimate agent reliability across independent projects. See [methods](METHODS.md) and [limitations](LIMITATIONS.md).
 
 ## Final longer workers

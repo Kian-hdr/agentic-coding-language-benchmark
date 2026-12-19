@@ -1,0 +1,23 @@
+{
+  "date_utc": "2026-12-19",
+  "historical_baseline_tag": "v1.0.0",
+  "historical_main_base": "db62b080cb7110679cf8ed5373f4a5ff1fe5efbb",
+  "rattle_tag": "v0.1.0-arm64-macos",
+  "rattle_revision": "6256fe28c2f308285c2bfe4492859ff621335b7e",
+  "upstream_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "rattle_sha256": "8c05ba448bcb902540eef55b4d24e0a14a281478deb3c3f6c40e1cc0cb0ebebb",
+  "dylib_sha256": "6cb1bdf3f3be88c7c9ae2adb16c582df4b65dbbc1b25bda87eb5c8999c32101e",
+  "archive_sha256": "ad161d5ba320c623bc8c5b9bf6d03b8c57b991165c5952224cfdb879398e4065",
+  "model_requested": "gpt-6.1-sol",
+  "reasoning_requested": "medium",
+  "codex_version": "codex-cli 0.165.0",
+  "mac_chip": "Apple M5",
+  "ram_gib": 24,
+  "logical_cpus": 10,
+  "macos_version": "27.2.1",
+  "macos_build": "26B131",
+  "authoring_controls": "Fresh ephemeral CLI turns; three parallel initial and second-stage lanes, maintenance serial. Workspace-write sandbox and network access disabled; prompts constrain access to assigned toolchain and workspace; raw events retained privately. The proprietary service backend is not independently inspectable.",
+  "measurement_controls": "One language only, original within-stage randomized dataset schedule and sequential isolated process accounting; no other authoring turns active during the evaluator measurements. Host was not experimentally dedicated.",
+  "general_workloads_proof_mode": "release -O3, unproved Rattle native compiler using Rust dialect; dedicated Rattle proof track separately",
+  "json_dependency": "None staged, native self-contained Rattle parser authored inside timed turns."
+}

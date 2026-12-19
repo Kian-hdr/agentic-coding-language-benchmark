@@ -2,13 +2,15 @@
 
 <p align="center">Which language should an AI agent use to write software?</p>
 
-<p align="center"><strong>9 languages · 63 main authoring turns · 42 frozen fixtures · 1 measured host</strong></p>
+<p align="center"><strong>10 evaluated languages · 63 historical + 7 new authoring turns · 42 original frozen fixtures</strong></p>
 
 [![Verify benchmark evidence](https://github.com/Kian-hdr/agentic-coding-language-benchmark/actions/workflows/verify.yml/badge.svg)](https://github.com/Kian-hdr/agentic-coding-language-benchmark/actions/workflows/verify.yml)
 
-**[Tier list](docs/TIER_LIST.md) · [Visual results](docs/VISUAL_GUIDE.md) · [Set up your agent](docs/AGENTS_SETUP.md) · [Methods](docs/METHODS.md) · [Reproduce](docs/REPRODUCTION.md) · [Raw evidence](archive/)**
+**[Tier list](docs/TIER_LIST.md) · [Rattle results](docs/RATTLE_RESULTS.md) · [Historical visual results](docs/VISUAL_GUIDE.md) · [Set up your agent](docs/AGENTS_SETUP.md) · [Methods](docs/METHODS.md) · [Reproduce](docs/REPRODUCTION.md) · [Raw evidence](archive/)**
 
-**Independent research by Kian-hdr.** A descriptive, AI-assisted comparison of software authored through Codex using the recorded model alias `gpt-6.1-sol` with medium reasoning. Experiments ran October 26–27, 2026 on one Apple Silicon Mac.
+**Independent research by Kian Konrad (Kian-hdr).** A descriptive, AI-assisted comparison of software authored through Codex using the recorded model alias `gpt-6.1-sol` with medium reasoning. The original experiments ran October 26–27, 2026 on one Apple Silicon Mac.
+
+An additive December 19, 2026 cohort evaluates **Anthropic Rattle** on the native community Apple Silicon port with the original seven-turn pilot/deep design and fixtures. It also includes a focused formal-verification and proof-maintenance experiment. Rattle completed all seven authoring turns in 18.85 accumulated minutes, passed 314/316 pilot checks, 221/221 final deep responses and all six long workloads. Its authored long-batch worker used median peak memory of 3.0–3.4 MiB and substantially more CPU than the historical Rust worker. All 14 authorization proof, mutation, model and execution checks passed. The [dated comparison and measurements](docs/RATTLE_RESULTS.md) identify the new and historical observations and their toolchain limitations. [Rattle reproduction](docs/RATTLE_REPRODUCTION.md).
 
 The question was practical: **do agent-oriented languages improve software authoring, correctness, resource use or maintenance compared with established languages?** We evaluated TypeScript, Python, Go, Rust, Swift, Kotlin, MoonBit, BAML and Zerolang.
 
@@ -29,6 +31,7 @@ These are **use-case recommendations**, separate from the measured results below
 | **B: bounded pilot** | **MoonBit** | Isolated native/Wasm/JS modules |
 | **B: bounded pilot** | **BAML** | Agent-oriented modules integrated into an existing host |
 | **D for primary production adoption** | **Zerolang** | Research sandbox |
+| **B: bounded verification research** | **Rattle** | Experimental formal specifications and contract-proved systems components |
 
 [Read the full tier list, tradeoffs and selection map →](docs/TIER_LIST.md)
 
@@ -123,7 +126,7 @@ Each file has 4,096 requests. Invoice and logs contain 2,097,152 events each; te
 | Deeper comparison | One new application per language; initial, repair/optimization and maintenance: 27 main model turns | Invoice reconciliation, log aggregation and rolling telemetry; then backward-compatible invoice fees |
 | Follow-ups | Repeated execution of frozen final programs; one additional NumPy authoring turn | Larger transformed files; separate native-library Python reference |
 
-The main study therefore contains **63 model turns**, plus the separately disclosed NumPy turn. Repeated runtime samples are not fresh model implementations. The locally written protocol was not externally preregistered. Later long-run tests and the NumPy follow-up are exploratory additions, not retrospectively preregistered outcomes.
+The original study contains **63 model turns**, plus the separately disclosed NumPy turn. The additive [Rattle cohort](docs/RATTLE_RESULTS.md) contributes seven more authoring turns. Repeated runtime samples reuse fixed implementations. The locally written protocol was not externally preregistered. Later long-run tests and the NumPy follow-up are exploratory additions.
 
 Correctness is required before resource credit. Reliability, CPU/memory use and continued support informed the original practical decision. Agent effort is separate. Compatibility is a lower-weight check for the required **current devices and operating systems**, with no extra credit for obsolete hardware. No universal weighted score is calculated.
 

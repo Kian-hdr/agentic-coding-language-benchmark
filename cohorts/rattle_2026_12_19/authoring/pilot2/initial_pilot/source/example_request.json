@@ -1,0 +1,1 @@
+{"op":"ledger","entries":[{"id":"one","account":" bank ","amount":5},{"id":"one","account":"","amount":100},{"id":"two","account":"bank\t","amount":-5},{"id":"three","account":"cash","amount":7}]}

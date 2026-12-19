@@ -1,5 +1,7 @@
 # Methods
 
+The October protocol below is preserved. On December 19, 2026, a new Rattle-only cohort reused its two pilot starts and three-stage deep application, totaling seven timed authoring turns, with the original fixtures and budgets. Rattle was evaluated on the community Apple Silicon port; no other language was re-authored or re-measured in this cohort. The exact new receipts, separate formal verification experiment, environment and dated comparison are in [Rattle results](RATTLE_RESULTS.md).
+
 ## Status and experimental question
 
 Independent descriptive research by Kian-hdr, with AI assistance in research, implementation orchestration, analysis and review. The experiment asks how usable nine languages are when an agent writes bounded deterministic software and later changes it. It does not estimate a population-wide average language effect.

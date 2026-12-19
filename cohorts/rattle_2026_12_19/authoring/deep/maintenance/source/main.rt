@@ -1,0 +1,111 @@
+#![dialect(Rust)]
+use std::io::{BufRead, BufReader, BufWriter, Write};
+use std::collections::{HashMap, HashSet};
+
+enum J<'a> { Obj(Vec<(u8,usize)>), Arr(Vec<usize>), Str(&'a str), Esc(String), Num(i64), Other }
+struct Frame { node: usize, state: u8, key: u8 }
+struct Parser<'a> { b: &'a [u8], p: usize, nodes: Vec<J<'a>> }
+fn ws(c:u8)->bool { c==32 || c==9 || c==10 || c==13 }
+fn trimws(c:u8)->bool { ws(c) || c==11 || c==12 }
+fn trimmed(s:&str)->&str { let b=s.as_bytes(); let mut a=0; let mut z=b.len(); while a<z && trimws(b[a]) {a+=1;} while z>a && trimws(b[z-1]) {z-=1;} &s[a..z] }
+impl<'a> Parser<'a> {
+ fn skip(&mut self) { while self.p<self.b.len() && ws(self.b[self.p]) { self.p+=1; } }
+ fn take(&mut self,c:u8)->bool { self.skip(); if self.p<self.b.len() && self.b[self.p]==c {self.p+=1;true} else {false} }
+ fn hex(&mut self)->Option<u32> { let mut n=0u32; for _ in 0..4 {if self.p>=self.b.len(){return None;} let c=self.b[self.p]; self.p+=1; let d=if c>=b'0' && c<=b'9' {c-b'0'} else if c>=b'a' && c<=b'f' {c-b'a'+10} else if c>=b'A' && c<=b'F' {c-b'A'+10} else {return None;}; n=n*16+d as u32;} Some(n) }
+ fn string(&mut self)->Option<J<'a>> {
+  self.skip(); if self.p>=self.b.len() || self.b[self.p]!=b'"' {return None;} self.p+=1;
+  let start=self.p;
+  while self.p<self.b.len() {let c=self.b[self.p]; if c==b'"' {let end=self.p;self.p+=1;return Some(J::Str(std::str::from_utf8(&self.b[start..end]).ok()?));} if c==b'\\' {break;} if c<32{return None;}self.p+=1;}
+  let mut out:Vec<u8>=self.b[start..self.p].to_vec();
+  while self.p<self.b.len() {let c=self.b[self.p];self.p+=1;
+   if c==b'"' {return Some(J::Esc(String::from_utf8(out).ok()?));}
+   if c<32 {return None;}
+   if c!=b'\\' {out.push(c);continue;}
+   if self.p>=self.b.len(){return None;} let e=self.b[self.p];self.p+=1;
+   match e { b'"'=>out.push(b'"'), b'\\'=>out.push(b'\\'), b'/'=>out.push(b'/'), b'b'=>out.push(8), b'f'=>out.push(12), b'n'=>out.push(10), b'r'=>out.push(13), b't'=>out.push(9),
+    b'u'=>{let mut n=self.hex()?; if n>=0xd800 && n<=0xdbff {if self.p+2>self.b.len() || self.b[self.p]!=b'\\' || self.b[self.p+1]!=b'u' {return None;} self.p+=2;let low=self.hex()?;if low<0xdc00 || low>0xdfff{return None;} n=0x10000+(n-0xd800)*1024+low-0xdc00;}
+      let ch=std::char::from_u32(n)?; let t=ch.to_string();out.extend_from_slice(t.as_bytes());},
+    _=>return None,
+   }
+  } None
+ }
+ fn atom(&mut self)->Option<(usize,u8)> {
+  self.skip(); if self.p>=self.b.len(){return None;} let c=self.b[self.p]; let mut kind=0;
+  let val=match c {
+   b'{'=>{self.p+=1;kind=1;J::Obj(Vec::new())},
+   b'['=>{self.p+=1;kind=2;J::Arr(Vec::new())},
+   b'"'=>self.string()?,
+   b't'|b'f'|b'n'=>{let word=if c==b't'{"true"}else if c==b'f'{"false"}else{"null"};for x in word.as_bytes(){if self.p>=self.b.len() || self.b[self.p]!=*x{return None;}self.p+=1;}J::Other},
+   _=>{let start=self.p;if c==b'-'{self.p+=1;}if self.p>=self.b.len(){return None;}
+    if self.b[self.p]==b'0'{self.p+=1;}else{let a=self.p;while self.p<self.b.len() && self.b[self.p]>=b'0' && self.b[self.p]<=b'9'{self.p+=1;}if a==self.p{return None;}}
+    if self.p<self.b.len() && self.b[self.p]==b'.'{self.p+=1;let a=self.p;while self.p<self.b.len() && self.b[self.p]>=b'0' && self.b[self.p]<=b'9'{self.p+=1;}if a==self.p{return None;}}
+    if self.p<self.b.len() && (self.b[self.p]==b'e'||self.b[self.p]==b'E'){self.p+=1;if self.p<self.b.len() && (self.b[self.p]==b'+'||self.b[self.p]==b'-'){self.p+=1;}let a=self.p;while self.p<self.b.len() && self.b[self.p]>=b'0' && self.b[self.p]<=b'9'{self.p+=1;}if a==self.p{return None;}}
+    J::Num(parse_number(&self.b[start..self.p]))
+   }
+  }; let i=self.nodes.len();self.nodes.push(val);Some((i,kind))
+ }
+ fn parse(&mut self)->Option<usize> {
+  let (root,k)=self.atom()?;let mut stack:Vec<Frame>=Vec::new();if k!=0{stack.push(Frame{node:root,state:if k==1{0}else{3},key:0});}
+  while !stack.is_empty(){let at=stack.len()-1;let node=stack[at].node;let state=stack[at].state;
+   if state==0 || state==5 {if state==0 && self.take(b'}'){stack.pop();continue;} let token=self.string()?;let key=match &token{J::Str(s)=>keycode(s),J::Esc(s)=>keycode(s),_=>0};if !self.take(b':'){return None;}stack[at].key=key;stack[at].state=1;continue;}
+   if state==2 {if self.take(b'}'){stack.pop();continue;}if !self.take(b','){return None;}stack[at].state=5;continue;}
+   if state==4 {if self.take(b']'){stack.pop();continue;}if !self.take(b','){return None;}stack[at].state=6;continue;}
+   if state==3 && self.take(b']'){stack.pop();continue;}
+   let (child,kind)=self.atom()?;
+   match &mut self.nodes[node] {J::Obj(v)=>{v.push((stack[at].key,child));stack[at].state=2;},J::Arr(v)=>{v.push(child);stack[at].state=4;},_=>return None,}
+   if kind!=0{stack.push(Frame{node:child,state:if kind==1{0}else{3},key:0});}
+  }
+  self.skip();if self.p==self.b.len(){Some(root)}else{None}
+ }
+}
+fn keycode(key:&str)->u8 {match key {"op"=>1,"events"=>2,"id"=>3,"customer"=>4,"amount_cents"=>5,"status"=>6,"start_ms"=>7,"end_ms"=>8,"ts_ms"=>9,"route"=>10,"duration_us"=>11,"bytes"=>12,"samples"=>13,"window"=>14,"threshold"=>15,"fee_bps"=>16,_=>0}}
+fn field(n:&[J],i:usize,key:&str)->usize {let code=keycode(key);if let J::Obj(v)=&n[i]{for (k,x) in v.iter().rev(){if *k==code{return *x;}}} n.len() }
+fn text<'a>(n:&'a [J],i:usize)->&'a str {if i<n.len(){match &n[i]{J::Str(s)=>return s,J::Esc(s)=>return s,_=>{}}} "" }
+fn array<'a>(n:&'a [J],i:usize)->&'a [usize] {if i<n.len(){if let J::Arr(a)=&n[i]{return a;}} &[] }
+fn number(n:&[J],i:usize)->i64 {if i<n.len(){if let J::Num(v)=&n[i]{return *v;}}0}
+fn parse_number(b:&[u8])->i64 {
+ let mut p=0;let neg=b[0]==b'-';if neg{p+=1;}
+ let mut value=0i64;let mut plain=true;let mut q=p;
+ while q<b.len(){let c=b[q];if c<b'0'||c>b'9'{plain=false;break;}match value.checked_mul(10).and_then(|v|v.checked_add((c-b'0') as i64)){Some(v)=>value=v,None=>{plain=false;break;}}q+=1;}
+ if plain{return if neg{-value}else{value};}
+ let mut digits:Vec<u8>=Vec::new();let mut frac=0i64;let mut dot=false;
+ while p<b.len() && b[p]!=b'e' && b[p]!=b'E'{if b[p]==b'.'{dot=true;}else{digits.push(b[p]-b'0');if dot{frac+=1;}}p+=1;}
+ let mut exp=0i64;if p<b.len(){p+=1;let mut eneg=false;if p<b.len() && (b[p]==b'+'||b[p]==b'-'){eneg=b[p]==b'-';p+=1;}while p<b.len(){if exp<1000000{exp=exp*10+(b[p]-b'0') as i64;}p+=1;}if eneg{exp=-exp;}}
+ let mut scale=exp-frac;while scale<0 && !digits.is_empty() && digits[digits.len()-1]==0 {digits.pop();scale+=1;}
+ value=0;for d in digits {match value.checked_mul(10).and_then(|v|v.checked_add(d as i64)){Some(v)=>value=v,None=>return 0}}
+ if value==0{return 0;}if scale<0 || scale>18{return 0;}while scale>0 {match value.checked_mul(10){Some(v)=>value=v,None=>return 0}scale-=1;}if neg{-value}else{value}
+}
+fn quote(s:&str)->String {let mut out=String::from("\"");for c in s.chars(){match c {'"'=>out.push_str("\\\""),'\\'=>out.push_str("\\\\"),'\n'=>out.push_str("\\n"),'\r'=>out.push_str("\\r"),'\t'=>out.push_str("\\t"),_=>{if (c as u32)<32{out.push_str(&format!("\\u{:04x}",c as u32));}else{out.push(c);}}}}out.push('"');out}
+struct Invoice { gross:i64, refunds:i64, fees:i64, count:i64 }
+fn invoice(n:&[J],root:usize)->String {
+ let fee_field=field(n,root,"fee_bps");
+ let has_fee=fee_field<n.len();
+ let fee_bps=number(n,fee_field);
+ let mut fees=0i64;
+ let mut seen:HashSet<&str>=HashSet::new();let mut groups:HashMap<&str,Invoice>=HashMap::new();let (mut accepted,mut duplicates,mut ignored,mut rejected)=(0i64,0i64,0i64,0i64);let (mut gross,mut refunds)=(0i64,0i64);
+ for &e in array(n,field(n,root,"events")){let id=text(n,field(n,e,"id"));if !seen.insert(id){duplicates+=1;continue;}let customer=trimmed(text(n,field(n,e,"customer")));let amount=number(n,field(n,e,"amount_cents"));let status=text(n,field(n,e,"status"));if customer.is_empty() || amount<0 || (status!="paid" && status!="refund" && status!="pending" && status!="void"){rejected+=1;continue;}if status=="pending"||status=="void"{ignored+=1;continue;}accepted+=1;let row=groups.entry(customer).or_insert(Invoice{gross:0,refunds:0,fees:0,count:0});row.count+=1;if status=="paid"{row.gross+=amount;gross+=amount;if has_fee{let fee=(amount*fee_bps+5000)/10000;row.fees+=fee;fees+=fee;}}else{row.refunds+=amount;refunds+=amount;}}
+ let mut keys:Vec<&str>=groups.keys().cloned().collect();keys.sort();let mut rows=String::new();for key in keys{if !rows.is_empty(){rows.push(',');}let r=&groups[&key];if has_fee {
+ rows.push_str(&format!("{{\"customer\":{},\"gross_cents\":{},\"refund_cents\":{},\"fee_cents\":{},\"net_cents\":{},\"count\":{}}}",quote(&key),r.gross,r.refunds,r.fees,r.gross-r.refunds-r.fees,r.count));
+ }else{
+ rows.push_str(&format!("{{\"customer\":{},\"gross_cents\":{},\"refund_cents\":{},\"net_cents\":{},\"count\":{}}}",quote(&key),r.gross,r.refunds,r.gross-r.refunds,r.count));
+ }}
+ if has_fee {
+ format!("{{\"customers\":[{}],\"accepted\":{},\"duplicates\":{},\"ignored\":{},\"rejected\":{},\"gross_cents\":{},\"refund_cents\":{},\"fee_cents\":{},\"net_cents\":{}}}",rows,accepted,duplicates,ignored,rejected,gross,refunds,fees,gross-refunds-fees)
+ }else{
+ format!("{{\"customers\":[{}],\"accepted\":{},\"duplicates\":{},\"ignored\":{},\"rejected\":{},\"gross_cents\":{},\"refund_cents\":{},\"net_cents\":{}}}",rows,accepted,duplicates,ignored,rejected,gross,refunds,gross-refunds)
+ }
+}
+struct Route { count:i64, errors:i64, bytes:i64, max:i64, durations:Vec<i64> }
+fn access(n:&[J],root:usize)->String {
+ let start=number(n,field(n,root,"start_ms"));let end=number(n,field(n,root,"end_ms"));let mut groups:HashMap<&str,Route>=HashMap::new();let (mut count,mut errors,mut bytes)=(0i64,0i64,0i64);
+ for &e in array(n,field(n,root,"events")){let ts=number(n,field(n,e,"ts_ms"));if ts<start || ts>=end {continue;}let route=trimmed(text(n,field(n,e,"route")));let status=number(n,field(n,e,"status"));let dur=number(n,field(n,e,"duration_us"));let b=number(n,field(n,e,"bytes"));let err=if status>=500{1}else{0};let row=groups.entry(route).or_insert(Route{count:0,errors:0,bytes:0,max:0,durations:Vec::new()});row.count+=1;row.errors+=err;row.bytes+=b;if dur>row.max{row.max=dur;}row.durations.push(dur);count+=1;errors+=err;bytes+=b;}
+ let mut keys:Vec<&str>=groups.keys().cloned().collect();keys.sort();let mut rows=String::new();for key in keys {let r=groups.get_mut(&key).unwrap();let len=r.durations.len();let idx=(95*len+99)/100-1;r.durations.select_nth_unstable(idx);if !rows.is_empty(){rows.push(',');}rows.push_str(&format!("{{\"route\":{},\"count\":{},\"errors\":{},\"total_bytes\":{},\"max_us\":{},\"p95_us\":{}}}",quote(&key),r.count,r.errors,r.bytes,r.max,r.durations[idx]));}
+ format!("{{\"routes\":[{}],\"total_count\":{},\"total_errors\":{},\"total_bytes\":{}}}",rows,count,errors,bytes)
+}
+fn telemetry(n:&[J],root:usize)->String {
+ let samples=array(n,field(n,root,"samples"));let w=number(n,field(n,root,"window"));if w<=0 || w as usize>samples.len(){return String::from("{\"error\":\"invalid_window\"}");}let window=w as usize;let threshold=number(n,field(n,root,"threshold"));let (mut sum,mut low,mut high,mut above,mut checksum,mut count)=(0i64,0i64,0i64,0i64,0i64,0i64);
+ for i in 0..samples.len(){if i>=window {sum-=number(n,samples[i-window]);}sum+=number(n,samples[i]);if i+1>=window {let avg=sum/w;count+=1;if count==1 || avg<low{low=avg;}if count==1 || avg>high{high=avg;}if avg>threshold{above+=1;}checksum+=count*avg;}}
+ format!("{{\"count\":{},\"min\":{},\"max\":{},\"above\":{},\"weighted_checksum\":{}}}",count,low,high,above,checksum)
+}
+fn process(line:&[u8])->String {let mut p=Parser{b:line,p:0,nodes:Vec::new()};match p.parse(){None=>String::from("{\"error\":\"invalid_json\"}"),Some(root)=>{match text(&p.nodes,field(&p.nodes,root,"op")){"invoice"=>invoice(&p.nodes,root),"access_log"=>access(&p.nodes,root),"telemetry"=>telemetry(&p.nodes,root),_=>String::from("{\"error\":\"unknown_op\"}")}}}}
+fn main(){let args:Vec<String>=std::env::args().collect();if args.len()!=3{eprintln!("usage: worker INPUT_JSONL OUTPUT_JSONL");std::process::exit(2);}let input=std::fs::File::open(&args[1]).unwrap();let output=std::fs::File::create(&args[2]).unwrap();let mut reader=BufReader::new(input);let mut writer=BufWriter::new(output);let mut line:Vec<u8>=Vec::new();loop {line.clear();let len=reader.read_until(b'\n',&mut line).unwrap();if len==0{break;}if line.iter().all(|c|ws(*c)){continue;}let result=process(&line);writer.write_all(result.as_bytes()).unwrap();writer.write_all(b"\n").unwrap();}writer.flush().unwrap();}

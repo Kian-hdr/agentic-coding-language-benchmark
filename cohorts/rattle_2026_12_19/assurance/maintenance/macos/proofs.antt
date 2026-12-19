@@ -1,0 +1,64 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.authorization.crate.needs use
+  decide-returns-then-not-scope_matches-goal,
+  decide-returns-then-not-permitted-goal,
+  decide-returns-then-cost-remaining-goal,
+  decide-returns-then-not-approved-goal,
+  decide-returns-goal,
+  reserve-overflow_sub-result-goal,
+  reserve-returns-goal,
+  main-returns-then-read_balance-ne100-goal,
+  main-returns-then-send_balance-ne100-goal,
+  main-returns-then-over_balance-ne100-goal,
+  main-returns-then-spend_balance-ne75-goal,
+  main-returns-then-unknown_balance-ne100-goal,
+  main-returns-then-scope_balance-ne100-goal,
+  main-returns-then-read_approved_balance-ne100-goal,
+  main-returns-goal
+
+pub decide-returns-then-not-scope_matches {𝓁} : decide-returns-then-not-scope_matches-goal {𝓁}
+decide-returns-then-not-scope_matches known = grind_qf
+
+pub decide-returns-then-not-permitted {𝓁} : decide-returns-then-not-permitted-goal {𝓁}
+decide-returns-then-not-permitted known = grind_qf
+
+pub decide-returns-then-cost-remaining {𝓁} : decide-returns-then-cost-remaining-goal {𝓁}
+decide-returns-then-cost-remaining known = grind_qf
+
+pub decide-returns-then-not-approved {𝓁} : decide-returns-then-not-approved-goal {𝓁}
+decide-returns-then-not-approved known = grind_qf
+
+pub decide-returns {𝓁} : decide-returns-goal {𝓁}
+decide-returns known = grind_qf
+
+pub reserve-overflow_sub-result {𝓁} : reserve-overflow_sub-result-goal {𝓁}
+reserve-overflow_sub-result known = grind_qf
+
+pub reserve-returns {𝓁} : reserve-returns-goal {𝓁}
+reserve-returns known = grind_qf
+
+pub main-returns-then-read_balance-ne100 {𝓁} : main-returns-then-read_balance-ne100-goal {𝓁}
+main-returns-then-read_balance-ne100 known = grind_qf
+
+pub main-returns-then-send_balance-ne100 {𝓁} : main-returns-then-send_balance-ne100-goal {𝓁}
+main-returns-then-send_balance-ne100 known = grind_qf
+
+pub main-returns-then-over_balance-ne100 {𝓁} : main-returns-then-over_balance-ne100-goal {𝓁}
+main-returns-then-over_balance-ne100 known = grind_qf
+
+pub main-returns-then-spend_balance-ne75 {𝓁} : main-returns-then-spend_balance-ne75-goal {𝓁}
+main-returns-then-spend_balance-ne75 known = grind_qf
+
+pub main-returns-then-unknown_balance-ne100 {𝓁} : main-returns-then-unknown_balance-ne100-goal {𝓁}
+main-returns-then-unknown_balance-ne100 known = grind_qf
+
+pub main-returns-then-scope_balance-ne100 {𝓁} : main-returns-then-scope_balance-ne100-goal {𝓁}
+main-returns-then-scope_balance-ne100 known = grind_qf
+
+pub main-returns {𝓁} : main-returns-goal {𝓁}
+main-returns known = grind_qf
+
+pub main-returns-then-read_approved_balance-ne100 {𝓁} : main-returns-then-read_approved_balance-ne100-goal {𝓁}
+main-returns-then-read_approved_balance-ne100 known = grind_qf

@@ -1,5 +1,7 @@
 # Reproduction guide
 
+For the December Rattle extension, see the [native Mac replay guide](RATTLE_REPRODUCTION.md). Its offline integrity check and published candidates do not invoke a model. The original nine-language archive and its replay routes below are unchanged.
+
 The public repository is an evidence package and a set of **publication-time adapters**. The immutable original, path-redacted harnesses live in `archive/*/scripts/`; the portable commands below are newly written for publication. Their timings are new observations and must not overwrite or be conflated with historical timings.
 
 ## 1. Verify the recorded evidence without models or compilers

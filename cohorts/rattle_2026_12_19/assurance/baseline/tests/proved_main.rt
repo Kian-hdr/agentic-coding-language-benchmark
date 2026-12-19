@@ -1,0 +1,24 @@
+#[total]
+fn main() -> u8
+    ensures { result ≡ 0 }
+{
+    let read = decide(0, true, true, true, true, false, 100, 0);
+    let read_balance = reserve(0, true, true, true, true, false, 100, 0);
+    if read != 3 || read_balance != 100 { return 1; }
+    let send = decide(1, true, true, true, true, false, 100, 0);
+    let send_balance = reserve(1, true, true, true, true, false, 100, 0);
+    if send != 2 || send_balance != 100 { return 2; }
+    let over = decide(2, true, true, true, true, true, 100, 101);
+    let over_balance = reserve(2, true, true, true, true, true, 100, 101);
+    if over != 1 || over_balance != 100 { return 3; }
+    let spend = decide(2, true, true, true, true, true, 100, 25);
+    let spend_balance = reserve(2, true, true, true, true, true, 100, 25);
+    if spend != 3 || spend_balance != 75 { return 4; }
+    let unknown = decide(9, true, true, true, true, true, 100, 0);
+    let unknown_balance = reserve(9, true, true, true, true, true, 100, 0);
+    if unknown != 0 || unknown_balance != 100 { return 5; }
+    let scope = decide(0, false, true, true, true, true, 100, 0);
+    let scope_balance = reserve(0, false, true, true, true, true, 100, 0);
+    if scope != 0 || scope_balance != 100 { return 6; }
+    0
+}

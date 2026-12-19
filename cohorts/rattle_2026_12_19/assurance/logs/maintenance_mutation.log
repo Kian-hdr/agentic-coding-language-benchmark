@@ -1,0 +1,12 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> {ASSURANCE_WORKSPACE}/maintenance/macos/proofs.antt:31:42
+   |
+31 | decide-returns-then-not-approved known = grind_qf
+   |                                          ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `decide-ensures-as-written {𝓁} record {} known.this-call known.args.tool known.args.scope_matches known.args.allow_read known.args.allow_send known.args.allow_spend known.args.approved known.args.remaining known.args.cost 3`
+      at `(cond known.args.scope_matches (cond (permitted known.args.tool known.args.allow_read known.args.allow_send known.args.allow_spend) (cond (leb known.args.cost known.args.remaining) (cond {A = ℕ × ℕ} (approval_ok known.args.tool known.args.approved) (3, known.args.remaining - known.args.cost) (2…`
+      = `2`, `known.args.allow_send` = `false`, `known.args.allow_spend` = `true`, `known.args.scope_matches` = `true`, `compare known.args.tool 0` = `eq`, `eqb known.args.tool 0` = `true`, `known.args.allow_read` = `true`, `compare known.args.tool 1` = `lt`, `eqb known.args.tool 1` = `false`, `compare known.args.tool 2` = `lt`, `eqb known.args.tool 2` = `false`,
+        `cond (eqb known.args.tool 2) known.args.allow_spend false` = `false`, and 9 more terms
+      (to paste this, add: from Prim.Native.Nat use compare, eq, lt; from Rattle.authorization.contracts use decide-ensures-as-written; from Rattle.authorization.specs use approval_ok, permitted; from RattleGenerated.Prelude use cond, eqb, false, leb, true, ℕ, ◌-◌)
+
+found 1 error

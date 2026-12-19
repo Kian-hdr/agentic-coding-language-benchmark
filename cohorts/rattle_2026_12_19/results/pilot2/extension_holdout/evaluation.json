@@ -1,0 +1,254 @@
+{
+  "language": "rattle",
+  "trial": 2,
+  "phase": "extension",
+  "holdout": true,
+  "passed": 32,
+  "executed": 32,
+  "planned": 32,
+  "groups": {
+    "ledger": [
+      8,
+      8
+    ],
+    "topo": [
+      8,
+      8
+    ],
+    "calc": [
+      8,
+      8
+    ],
+    "merge": [
+      8,
+      8
+    ]
+  },
+  "median_process_seconds": 0.0072840000000000005,
+  "cases": [
+    {
+      "case": 0,
+      "group": "ledger",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.008614
+    },
+    {
+      "case": 1,
+      "group": "topo",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007334
+    },
+    {
+      "case": 2,
+      "group": "calc",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007263
+    },
+    {
+      "case": 3,
+      "group": "merge",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.006971
+    },
+    {
+      "case": 4,
+      "group": "ledger",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007312
+    },
+    {
+      "case": 5,
+      "group": "topo",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007956
+    },
+    {
+      "case": 6,
+      "group": "calc",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.006673
+    },
+    {
+      "case": 7,
+      "group": "merge",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.006892
+    },
+    {
+      "case": 8,
+      "group": "ledger",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007088
+    },
+    {
+      "case": 9,
+      "group": "topo",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.00786
+    },
+    {
+      "case": 10,
+      "group": "calc",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.008109
+    },
+    {
+      "case": 11,
+      "group": "merge",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007143
+    },
+    {
+      "case": 12,
+      "group": "ledger",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007305
+    },
+    {
+      "case": 13,
+      "group": "topo",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007875
+    },
+    {
+      "case": 14,
+      "group": "calc",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.008071
+    },
+    {
+      "case": 15,
+      "group": "merge",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007363
+    },
+    {
+      "case": 16,
+      "group": "ledger",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007227
+    },
+    {
+      "case": 17,
+      "group": "topo",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007135
+    },
+    {
+      "case": 18,
+      "group": "calc",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007792
+    },
+    {
+      "case": 19,
+      "group": "merge",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007433
+    },
+    {
+      "case": 20,
+      "group": "ledger",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007071
+    },
+    {
+      "case": 21,
+      "group": "topo",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.006599
+    },
+    {
+      "case": 22,
+      "group": "calc",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007712
+    },
+    {
+      "case": 23,
+      "group": "merge",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.00752
+    },
+    {
+      "case": 24,
+      "group": "ledger",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.006877
+    },
+    {
+      "case": 25,
+      "group": "topo",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.006904
+    },
+    {
+      "case": 26,
+      "group": "calc",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.006939
+    },
+    {
+      "case": 27,
+      "group": "merge",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007369
+    },
+    {
+      "case": 28,
+      "group": "ledger",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007151
+    },
+    {
+      "case": 29,
+      "group": "topo",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.006583
+    },
+    {
+      "case": 30,
+      "group": "calc",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.006486
+    },
+    {
+      "case": 31,
+      "group": "merge",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.007533
+    }
+  ]
+}

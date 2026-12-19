@@ -1,5 +1,7 @@
 # Sources and attribution
 
+The December 19 Rattle cohort references Anthropic's [official research release](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56), [language guide](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md), [threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md), and [community Apple Silicon port release](https://github.com/xymoxy/rattle/releases/tag/v0.1.0-arm64-macos). The [measured cohort](RATTLE_RESULTS.md) identifies local observations and limitations separately from published project claims.
+
 This is independent, AI-assisted research by Kian-hdr. Source links support specific technical and stewardship statements; they are not endorsements of the benchmark or guarantees of future support. Official documentation establishes documented capabilities, not that this project executed every platform/API. Research was conducted October 26–27, 2026; live pages can change after that date. Historical versions and observed outputs take precedence when interpreting measurements.
 
 ## Primary experimental evidence

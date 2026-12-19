@@ -1,0 +1,20 @@
+mod policy;
+use policy::{decide, reserve};
+
+#[unconfined]
+fn example(label: &str, tool: u8, scoped: bool, approved: bool, cost: u64) {
+    let decision = decide(tool, scoped, true, true, true, approved, 100, cost);
+    let balance = reserve(tool, scoped, true, true, true, approved, 100, cost);
+    println!("{}: code={} remaining={}", label, decision, balance);
+}
+
+#[unconfined]
+fn main() {
+    example("read requires approval", 0, true, false, 0);
+    example("read approved", 0, true, true, 0);
+    example("send requires approval", 1, true, false, 0);
+    example("spend exceeds budget", 2, true, true, 101);
+    example("spend approved", 2, true, true, 25);
+    example("unknown tool", 9, true, true, 0);
+    example("wrong account scope", 0, false, true, 0);
+}

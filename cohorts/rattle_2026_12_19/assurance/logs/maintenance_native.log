@@ -1,0 +1,14 @@
+
+running 2 tests
+test reservations_are_sequential_and_cannot_exceed_the_budget ... ok
+test checks_all_tool_ids_and_flag_combinations_at_budget_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+read requires approval: code=2 remaining=100
+read approved: code=3 remaining=100
+send requires approval: code=2 remaining=100
+spend exceeds budget: code=1 remaining=100
+spend approved: code=3 remaining=75
+unknown tool: code=0 remaining=100
+wrong account scope: code=0 remaining=100

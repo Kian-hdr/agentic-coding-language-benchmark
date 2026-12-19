@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/verify.py --full
+      - run: python scripts/rattle_cohort.py verify
       - run: python scripts/analyze.py --check
       - run: python scripts/visuals.py --check
       - run: python -m unittest discover -s tests -v

@@ -1,0 +1,26 @@
+{
+  "language": "rattle",
+  "lane": "deep",
+  "stage": "maintenance",
+  "model_requested": "gpt-6.1-sol",
+  "reasoning_requested": "medium",
+  "cap_seconds": 240,
+  "elapsed_seconds": 126.113,
+  "exit_code": 0,
+  "timed_out": false,
+  "usage": [
+    {
+      "input_tokens": 602970,
+      "cached_input_tokens": 573283,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4715,
+      "reasoning_output_tokens": 424
+    }
+  ],
+  "commands": 16,
+  "failed_commands": 0,
+  "error_types": [],
+  "turn_completed": true,
+  "assistant_messages": 4,
+  "prompt_sha256": "71fb3b4f163597dd618e30ca2a944331ea12cff0d23fa677f29d42b97a6d9f8c"
+}

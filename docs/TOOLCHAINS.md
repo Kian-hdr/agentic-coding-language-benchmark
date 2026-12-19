@@ -1,5 +1,7 @@
 # Toolchains and dependencies
 
+The additive Rattle cohort (December 19, 2026) uses the pinned community native Apple Silicon port `v0.1.0-arm64-macos` rather than an official macOS release. [Rattle reproduction](RATTLE_REPRODUCTION.md) describes the exact source revision, compiler verification and native replay. No additional JSON dependency was staged for Rattle, so JSON processing was authored as part of its timed implementations.
+
 ## Historical versions
 
 These are the versions pinned or installed for the recorded October 26–27, 2026 experiment. Availability of an old download and behavior on another OS are separate questions. Do not silently substitute versions and label the result an exact replication.

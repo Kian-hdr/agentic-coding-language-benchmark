@@ -13,6 +13,7 @@ Dependency references and generated module/package metadata are retained for rep
 | Go | https://go.dev/LICENSE |
 | Rust, Cargo and standard libraries | https://github.com/rust-lang/rust/tree/master/LICENSES |
 | serde / serde_json | https://github.com/serde-rs/serde ; https://github.com/serde-rs/json |
+| Rattle, AnTT and community Apple Silicon port | [Anthropic Rattle](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/LICENSE), [community port](https://github.com/xymoxy/rattle/tree/6256fe28c2f308285c2bfe4492859ff621335b7e). Apache-2.0 subject to their notices and included third-party terms. The benchmark references these tools without redistributing their compilers or installed skills. |
 | Swift | https://github.com/swiftlang/swift/blob/main/LICENSE.txt ; Apple SDK terms apply separately |
 | Kotlin | https://github.com/JetBrains/kotlin/blob/master/license/LICENSE.txt |
 | org.json | https://github.com/stleary/JSON-java/blob/master/LICENSE |
