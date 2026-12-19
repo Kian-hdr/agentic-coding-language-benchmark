@@ -20,4 +20,14 @@ These are new native replays. They compile archived candidate source to Mach-O, 
 
 The seven authoring prompts, language packet, recorded time limits and source snapshots are available under [the cohort](../cohorts/rattle_2026_12_19/). No model call occurs during ordinary verification or replay. Model re-authoring requires an explicit separate experiment with the same task specs and independent workspaces. Record timeouts, failures, partial usage receipts and actual model/toolchain conditions. Historical source and data remain intact.
 
+To replay the separate authorization proof, copy either `assurance/baseline` or `assurance/maintenance` from the cohort to a scratch workspace. Link its `port` directory to the pinned Rattle checkout. For the standalone model check, link `upstream` to the official pinned source checkout built with AnTT's pinned Rust nightly, and create `model/src/Lib.antt` as a relative symlink to `../../specs/Lib.antt`. The snapshot stores source files and the expected path structure. It omits installed toolchains and symlinks.
+
+```sh
+python3 scripts/prove-macos.py
+python3 scripts/prove-macos.py --mutation # expected exit 1, contract counterexample
+./scripts/check-model.sh
+```
+
+The theorem/verification receipts in the cohort document what actually ran. Rechecking the proofs with the specified port gives a new observation. The port release is experimental, so keep it isolated from unrelated files and network access during replay.
+
 See the [Rattle results](RATTLE_RESULTS.md) for the new evidence, performance comparisons and known limitations.

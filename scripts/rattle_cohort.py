@@ -164,7 +164,7 @@ def render():
 def verify():
     manifest = load(COHORT / 'manifest.json')
     files = manifest['files']
-    actual_paths = {str(p.relative_to(COHORT)) for p in COHORT.rglob('*') if p.is_file() and p.name != 'manifest.json'}
+    actual_paths = {p.relative_to(COHORT).as_posix() for p in COHORT.rglob('*') if p.is_file() and p.name != 'manifest.json'}
     assert actual_paths == {row['path'] for row in files}, 'Unlisted or missing cohort file'
     for row in files:
         p = COHORT / row['path']
