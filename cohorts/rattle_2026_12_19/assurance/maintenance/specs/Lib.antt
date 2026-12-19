@@ -1,0 +1,53 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from native.Bool use eqb, leb, leb-eq-true_iff
+from std.Bool use Bool, cond, false, true
+from std.Logic use ◌≢◌
+from std.Path use ◌≡◌
+
+-- The policy's mathematical meaning. Unknown tool IDs have no grant.
+abbrev pub permitted : ℕ → Bool → Bool → Bool → Bool
+permitted tool can_read can_send can_spend =
+  cond (eqb tool 0) can_read (cond (eqb tool 1) can_send (cond (eqb tool 2) can_spend false))
+
+abbrev pub approval_ok : ℕ → Bool → Bool
+approval_ok tool approved = approved
+
+-- A decision and the remaining unreserved budget. Denied requests retain it.
+abbrev pub evaluate : ℕ → Bool → Bool → Bool → Bool → Bool → ℕ → ℕ → ℕ × ℕ
+evaluate tool scoped can_read can_send can_spend approved balance cost =
+  cond scoped
+    (cond (permitted tool can_read can_send can_spend)
+      (cond (leb cost balance)
+        (cond (approval_ok tool approved) (3, balance - cost) (2, balance))
+        (1, balance))
+      (0, balance))
+    (0, balance)
+
+-- Authorization implies the required account, tool grant, approval and budget.
+pub authorization-safety : (tool : ℕ) (scoped rd snd pay approved : Bool) (balance cost : ℕ) →
+  (evaluate tool scoped rd snd pay approved balance cost).0 ≡ 3 →
+  (scoped ≡ true) × (permitted tool rd snd pay ≡ true) × (approval_ok tool approved ≡ true) × (cost ≤ balance)
+authorization-safety tool scoped rd snd pay approved balance cost allowed = grind (leb-eq-true_iff cost balance)
+
+-- An authorized decision reserves exactly the requested amount.
+pub reservation : (tool : ℕ) (scoped rd snd pay approved : Bool) (balance cost : ℕ) →
+  (evaluate tool scoped rd snd pay approved balance cost).0 ≡ 3 →
+  (evaluate tool scoped rd snd pay approved balance cost).1 + cost ≡ balance
+reservation tool scoped rd snd pay approved balance cost allowed = grind (authorization-safety tool scoped rd snd pay approved balance cost allowed)
+
+-- A successful policy check is sufficient to authorize and reserve the request.
+pub authorization-completeness : (tool : ℕ) (scoped rd snd pay approved : Bool) (balance cost : ℕ) →
+  scoped ≡ true → permitted tool rd snd pay ≡ true → approval_ok tool approved ≡ true → cost ≤ balance →
+  evaluate tool scoped rd snd pay approved balance cost ≡ (3, balance - cost)
+authorization-completeness tool scoped rd snd pay approved balance cost scope grant approval budget = grind (leb-eq-true_iff cost balance)
+
+-- Every denial preserves the entire remaining budget.
+pub denial-preserves-budget : (tool : ℕ) (scoped rd snd pay approved : Bool) (balance cost : ℕ) →
+  (evaluate tool scoped rd snd pay approved balance cost).0 ≢ 3 →
+  (evaluate tool scoped rd snd pay approved balance cost).1 ≡ balance
+denial-preserves-budget tool scoped rd snd pay approved balance cost denied = grind_qf
+
+-- The registry contains only IDs 0, 1 and 2.
+pub unknown-tool-denied : (tool : ℕ) (scoped rd snd pay approved : Bool) (balance cost : ℕ) →
+  2 < tool → evaluate tool scoped rd snd pay approved balance cost ≡ (0, balance)
+unknown-tool-denied tool scoped rd snd pay approved balance cost unknown = grind_qf

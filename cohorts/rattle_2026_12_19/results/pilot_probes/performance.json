@@ -1,0 +1,258 @@
+[
+  {
+    "language": "rattle",
+    "trial": 1,
+    "mode": "wrapper",
+    "workload": "ledger_100",
+    "valid": true,
+    "samples": [
+      0.008209708000000003,
+      0.009238834000000001,
+      0.009164000000000005,
+      0.008579916999999992,
+      0.008462250000000004
+    ],
+    "median_seconds": 0.008579916999999992,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 1,
+    "mode": "wrapper",
+    "workload": "ledger_1000",
+    "valid": true,
+    "samples": [
+      0.05968224999999999,
+      0.057396583,
+      0.057450749999999995,
+      0.05660754200000001,
+      0.05810995800000002
+    ],
+    "median_seconds": 0.057450749999999995,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 1,
+    "mode": "wrapper",
+    "workload": "ledger_5000",
+    "valid": true,
+    "samples": [
+      1.100934542,
+      1.080808792,
+      1.1128558749999997,
+      1.1257730830000003,
+      1.089192292
+    ],
+    "median_seconds": 1.100934542,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 1,
+    "mode": "wrapper",
+    "workload": "topo_100",
+    "valid": true,
+    "samples": [
+      0.00950758300000043,
+      0.009191709000000436,
+      0.009356458000000067,
+      0.010154083000000647,
+      0.008883458000000566
+    ],
+    "median_seconds": 0.009356458000000067,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 1,
+    "mode": "wrapper",
+    "workload": "merge_1000",
+    "valid": true,
+    "samples": [
+      0.010899415999999995,
+      0.010069040999999501,
+      0.010487249999999726,
+      0.010577916999999992,
+      0.00978454200000023
+    ],
+    "median_seconds": 0.010487249999999726,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 1,
+    "mode": "prepared",
+    "workload": "ledger_1000",
+    "valid": true,
+    "samples": [
+      0.05269779200000002,
+      0.05336154100000012,
+      0.05221554199999989,
+      0.05733350000000037,
+      0.05407637499999929
+    ],
+    "median_seconds": 0.05336154100000012,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 1,
+    "mode": "prepared",
+    "workload": "topo_100",
+    "valid": true,
+    "samples": [
+      0.004670541000000306,
+      0.004821499999999368,
+      0.005197917000000274,
+      0.005835375000000198,
+      0.005368291999999997
+    ],
+    "median_seconds": 0.005197917000000274,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 1,
+    "mode": "prepared",
+    "workload": "merge_1000",
+    "valid": true,
+    "samples": [
+      0.004977750000000114,
+      0.00509037499999998,
+      0.006153541999999845,
+      0.005405541999999208,
+      0.0054776250000001525
+    ],
+    "median_seconds": 0.005405541999999208,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 2,
+    "mode": "wrapper",
+    "workload": "ledger_100",
+    "valid": true,
+    "samples": [
+      0.009614416999999875,
+      0.008403082999999256,
+      0.00747225000000018,
+      0.007758792000000625,
+      0.008892958000000561
+    ],
+    "median_seconds": 0.008403082999999256,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 2,
+    "mode": "wrapper",
+    "workload": "ledger_1000",
+    "valid": true,
+    "samples": [
+      0.04434925000000067,
+      0.042710417000000334,
+      0.04398783400000017,
+      0.04303895799999946,
+      0.04343470899999957
+    ],
+    "median_seconds": 0.04343470899999957,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 2,
+    "mode": "wrapper",
+    "workload": "ledger_5000",
+    "valid": true,
+    "samples": [
+      0.8469209590000002,
+      0.7944411670000004,
+      0.8164616249999987,
+      0.8856134999999998,
+      0.7922287499999996
+    ],
+    "median_seconds": 0.8164616249999987,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 2,
+    "mode": "wrapper",
+    "workload": "topo_100",
+    "valid": true,
+    "samples": [
+      0.01085262500000006,
+      0.00987429199999923,
+      0.010532375000000371,
+      0.011961165999998968,
+      0.011143167000000176
+    ],
+    "median_seconds": 0.01085262500000006,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 2,
+    "mode": "wrapper",
+    "workload": "merge_1000",
+    "valid": true,
+    "samples": [
+      0.011363958000000451,
+      0.01054720900000028,
+      0.010364374999999981,
+      0.011396165999999042,
+      0.010071291999999232
+    ],
+    "median_seconds": 0.01054720900000028,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 2,
+    "mode": "prepared",
+    "workload": "ledger_1000",
+    "valid": true,
+    "samples": [
+      0.04083583300000093,
+      0.03849941700000059,
+      0.037639417000001174,
+      0.03966983399999968,
+      0.043115957999999566
+    ],
+    "median_seconds": 0.03966983399999968,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 2,
+    "mode": "prepared",
+    "workload": "topo_100",
+    "valid": true,
+    "samples": [
+      0.006011874999998668,
+      0.005818875000001,
+      0.005226791000000119,
+      0.006171666000000187,
+      0.005801874999999512
+    ],
+    "median_seconds": 0.005818875000001,
+    "error": null
+  },
+  {
+    "language": "rattle",
+    "trial": 2,
+    "mode": "prepared",
+    "workload": "merge_1000",
+    "valid": true,
+    "samples": [
+      0.0049871669999994594,
+      0.004878749999999599,
+      0.004898333999999949,
+      0.005611749999999915,
+      0.005323709000000676
+    ],
+    "median_seconds": 0.0049871669999994594,
+    "error": null
+  }
+]

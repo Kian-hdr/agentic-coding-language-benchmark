@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "Please cite this benchmark repository and the commit or release you used."
-title: "Agentic Coding Language Benchmark: A Descriptive Nine-Language Codex Evaluation"
+title: "Agentic Coding Language Benchmark: A Descriptive Ten-Language Codex Evaluation"
 type: software
 authors:
-  - name: "Kian-hdr"
+  - name: "Kian Konrad"
     website: "https://github.com/Kian-hdr"
 repository-code: "https://github.com/Kian-hdr/agentic-coding-language-benchmark"
 url: "https://github.com/Kian-hdr/agentic-coding-language-benchmark"
 license: MIT
-version: 1.0.0
-date-released: 2026-10-27
-abstract: "Independent, AI-assisted descriptive evaluation of software authored through Codex in nine programming languages. Includes archived pilot and deep-phase results, synthetic fixtures, source snapshots, analysis and explicit reproducibility limitations."
+version: 1.1.0
+date-released: 2026-12-19
+abstract: "Independent, AI-assisted descriptive evaluation of software authored through Codex, with nine historical programming languages and an additive Rattle cohort. Includes archived pilot and deep-phase results, synthetic fixtures, source snapshots, a formal verification supplement, analysis and explicit reproducibility limitations."

@@ -1,0 +1,16 @@
+#![dialect(Rust)]
+use std::io::{BufRead, BufReader, Write};
+use std::collections::HashMap;
+fn main() {
+  let args: Vec<String> = std::env::args().collect();
+  let input = std::fs::File::open(&args[1]).unwrap();
+  let mut output = std::fs::File::create(&args[2]).unwrap();
+  let mut values: HashMap<String,i64> = HashMap::new();
+  for line in BufReader::new(input).lines() {
+    let line = line.unwrap();
+    values.insert(line, 9007199254740991i64 / 2);
+  }
+  let mut names: Vec<String> = values.keys().cloned().collect();
+  names.sort();
+  for name in names { writeln!(&mut output, "{}={}", name, values[&name]).unwrap(); }
+}

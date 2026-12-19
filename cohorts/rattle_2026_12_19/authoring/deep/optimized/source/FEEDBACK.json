@@ -1,0 +1,383 @@
+{
+  "validation_summary": {
+    "planned": 2,
+    "attempted": 2,
+    "valid": 2,
+    "skipped": 0,
+    "pending": 0,
+    "all_valid": true
+  },
+  "reproducible_build": {
+    "stage": "initial_deep",
+    "success": true,
+    "exit_code": 0,
+    "seconds": 17.862
+  },
+  "failures": [],
+  "runtime_observations": [
+    {
+      "dataset": "access_log_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.42898899999999995,
+      "elapsed_seconds": 0.43782525,
+      "peak_rss_mib": 3.703125,
+      "cpu_seconds_per_million_input_items": 13.091705322265623,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.294161,
+      "elapsed_seconds": 0.310534709,
+      "peak_rss_mib": 3.5,
+      "cpu_seconds_per_million_input_items": 8.977081298828125,
+      "timed_out": false
+    },
+    {
+      "dataset": "access_log_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 4.807038,
+      "elapsed_seconds": 12.177488375,
+      "peak_rss_mib": 3.671875,
+      "cpu_seconds_per_million_input_items": 18.33739471435547,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_medium",
+      "size": "medium",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 0.643469,
+      "elapsed_seconds": 0.784839416,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 2.454639434814453,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 2.555282,
+      "elapsed_seconds": 2.654063084,
+      "peak_rss_mib": 3.609375,
+      "cpu_seconds_per_million_input_items": 9.747627258300781,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_large",
+      "size": "large",
+      "items": 2097152,
+      "valid": true,
+      "cpu_seconds": 4.262922,
+      "elapsed_seconds": 4.468733458,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 2.032719612121582,
+      "timed_out": false
+    },
+    {
+      "dataset": "empty",
+      "size": "empty",
+      "items": 0,
+      "valid": true,
+      "cpu_seconds": 0.0036869999999999997,
+      "elapsed_seconds": 0.008871167,
+      "peak_rss_mib": 2.265625,
+      "cpu_seconds_per_million_input_items": null,
+      "timed_out": false
+    },
+    {
+      "dataset": "access_log_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.416273,
+      "elapsed_seconds": 0.423686125,
+      "peak_rss_mib": 3.703125,
+      "cpu_seconds_per_million_input_items": 12.703643798828125,
+      "timed_out": false
+    },
+    {
+      "dataset": "empty",
+      "size": "empty",
+      "items": 0,
+      "valid": true,
+      "cpu_seconds": 0.0074849999999999995,
+      "elapsed_seconds": 0.029010417,
+      "peak_rss_mib": 2.265625,
+      "cpu_seconds_per_million_input_items": null,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 3.385193,
+      "elapsed_seconds": 6.82993275,
+      "peak_rss_mib": 3.515625,
+      "cpu_seconds_per_million_input_items": 12.91348648071289,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.463451,
+      "elapsed_seconds": 0.651094125,
+      "peak_rss_mib": 3.5,
+      "cpu_seconds_per_million_input_items": 14.143402099609375,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_medium",
+      "size": "medium",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 0.65365,
+      "elapsed_seconds": 0.686108917,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 2.4934768676757812,
+      "timed_out": false
+    },
+    {
+      "dataset": "access_log_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 3.7637720000000003,
+      "elapsed_seconds": 4.151068458,
+      "peak_rss_mib": 3.734375,
+      "cpu_seconds_per_million_input_items": 14.35765075683594,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_large",
+      "size": "large",
+      "items": 2097152,
+      "valid": true,
+      "cpu_seconds": 4.4446769999999995,
+      "elapsed_seconds": 4.663607875,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 2.119387149810791,
+      "timed_out": false
+    },
+    {
+      "dataset": "access_log_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 3.58776,
+      "elapsed_seconds": 3.8684075,
+      "peak_rss_mib": 3.78125,
+      "cpu_seconds_per_million_input_items": 13.68621826171875,
+      "timed_out": false
+    },
+    {
+      "dataset": "access_log_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.415279,
+      "elapsed_seconds": 0.42186875,
+      "peak_rss_mib": 3.703125,
+      "cpu_seconds_per_million_input_items": 12.673309326171875,
+      "timed_out": false
+    },
+    {
+      "dataset": "empty",
+      "size": "empty",
+      "items": 0,
+      "valid": true,
+      "cpu_seconds": 0.003938,
+      "elapsed_seconds": 0.008963,
+      "peak_rss_mib": 2.265625,
+      "cpu_seconds_per_million_input_items": null,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 2.312303,
+      "elapsed_seconds": 2.334192333,
+      "peak_rss_mib": 3.625,
+      "cpu_seconds_per_million_input_items": 8.820735931396484,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.323216,
+      "elapsed_seconds": 0.342193292,
+      "peak_rss_mib": 3.5,
+      "cpu_seconds_per_million_input_items": 9.86376953125,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_medium",
+      "size": "medium",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 0.560948,
+      "elapsed_seconds": 0.58110425,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 2.1398468017578125,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_large",
+      "size": "large",
+      "items": 2097152,
+      "valid": true,
+      "cpu_seconds": 4.144226,
+      "elapsed_seconds": 4.22758825,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 1.9761209487915037,
+      "timed_out": false
+    },
+    {
+      "dataset": "access_log_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 3.734644,
+      "elapsed_seconds": 4.046074375,
+      "peak_rss_mib": 3.75,
+      "cpu_seconds_per_million_input_items": 14.246536254882812,
+      "timed_out": false
+    },
+    {
+      "dataset": "access_log_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.4372,
+      "elapsed_seconds": 0.449584583,
+      "peak_rss_mib": 3.6875,
+      "cpu_seconds_per_million_input_items": 13.34228515625,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_large",
+      "size": "large",
+      "items": 2097152,
+      "valid": true,
+      "cpu_seconds": 4.450298,
+      "elapsed_seconds": 4.66136575,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 2.122067451477051,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 2.484734,
+      "elapsed_seconds": 2.556123333,
+      "peak_rss_mib": 3.625,
+      "cpu_seconds_per_million_input_items": 9.478507995605469,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_medium",
+      "size": "medium",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 0.530482,
+      "elapsed_seconds": 0.563957125,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 2.0236282348632812,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.321982,
+      "elapsed_seconds": 0.334292125,
+      "peak_rss_mib": 3.5,
+      "cpu_seconds_per_million_input_items": 9.82611083984375,
+      "timed_out": false
+    },
+    {
+      "dataset": "access_log_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 3.409502,
+      "elapsed_seconds": 3.455042958,
+      "peak_rss_mib": 3.78125,
+      "cpu_seconds_per_million_input_items": 13.006217956542969,
+      "timed_out": false
+    },
+    {
+      "dataset": "access_log_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.5205219999999999,
+      "elapsed_seconds": 0.596611208,
+      "peak_rss_mib": 3.703125,
+      "cpu_seconds_per_million_input_items": 15.885070800781248,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_large",
+      "size": "large",
+      "items": 2097152,
+      "valid": true,
+      "cpu_seconds": 4.139856,
+      "elapsed_seconds": 4.269657083,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 1.9740371704101562,
+      "timed_out": false
+    },
+    {
+      "dataset": "telemetry_medium",
+      "size": "medium",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 0.5995699999999999,
+      "elapsed_seconds": 0.648156208,
+      "peak_rss_mib": 3.09375,
+      "cpu_seconds_per_million_input_items": 2.287178039550781,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_large",
+      "size": "large",
+      "items": 262144,
+      "valid": true,
+      "cpu_seconds": 2.4887930000000003,
+      "elapsed_seconds": 2.582777375,
+      "peak_rss_mib": 3.625,
+      "cpu_seconds_per_million_input_items": 9.493991851806642,
+      "timed_out": false
+    },
+    {
+      "dataset": "invoice_medium",
+      "size": "medium",
+      "items": 32768,
+      "valid": true,
+      "cpu_seconds": 0.303805,
+      "elapsed_seconds": 0.310717625,
+      "peak_rss_mib": 3.5,
+      "cpu_seconds_per_million_input_items": 9.271392822265625,
+      "timed_out": false
+    }
+  ],
+  "note": "These are local batch-worker results, not per-request latency or pure algorithm speed. Correctness first; do not hardcode examples."
+}

@@ -1,0 +1,63 @@
+// Tool IDs: 0 = read, 1 = send, 2 = spend. Every other ID is unknown.
+// Decision codes: 0 = out of scope or denied, 1 = insufficient budget,
+// 2 = approval required, 3 = authorized. Amounts are integer units.
+#[total]
+pub fn decide(
+    tool: u8,
+    scope_matches: bool,
+    allow_read: bool,
+    allow_send: bool,
+    allow_spend: bool,
+    approved: bool,
+    remaining: u64,
+    cost: u64,
+) -> u8
+    ensures { result ≡ (specs.evaluate tool scope_matches allow_read allow_send allow_spend approved remaining cost).0 }
+{
+    if !scope_matches {
+        return 0;
+    }
+
+    let permitted = if tool == 0 {
+        allow_read
+    } else if tool == 1 {
+        allow_send
+    } else if tool == 2 {
+        allow_spend
+    } else {
+        false
+    };
+
+    if !permitted {
+        return 0;
+    }
+    if cost > remaining {
+        return 1;
+    }
+    if tool != 0 && !approved {
+        return 2;
+    }
+
+    3
+}
+
+#[total]
+pub fn reserve(
+    tool: u8,
+    scope_matches: bool,
+    allow_read: bool,
+    allow_send: bool,
+    allow_spend: bool,
+    approved: bool,
+    remaining: u64,
+    cost: u64,
+) -> u64
+    ensures { result ≡ (specs.evaluate tool scope_matches allow_read allow_send allow_spend approved remaining cost).1 }
+{
+    let decision = decide(tool, scope_matches, allow_read, allow_send, allow_spend, approved, remaining, cost);
+    if decision == 3 && cost <= remaining {
+        remaining - cost
+    } else {
+        remaining
+    }
+}

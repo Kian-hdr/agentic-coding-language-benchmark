@@ -1,0 +1,8 @@
+{
+  "stage": "maintenance",
+  "success": true,
+  "exit_code": 0,
+  "seconds": 16.881,
+  "executable_bytes": 723696,
+  "executable_sha256": "c094be3b506ffd21794328644662e516de291f395b841adcda492c138de5ffb8"
+}

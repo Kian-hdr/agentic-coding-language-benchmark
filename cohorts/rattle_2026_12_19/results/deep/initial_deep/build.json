@@ -1,0 +1,9 @@
+{
+  "stage": "initial_deep",
+  "success": true,
+  "exit_code": 0,
+  "seconds": 17.862,
+  "executable_bytes": 707280,
+  "executable_sha256": "195c09cdb6f9fc22fa4b703e5ce52738a7d3ef89ab28d581e935326f00c31f7b",
+  "executable_provenance": "Agent preserved initial program via cp program program_before at optimization start; original build receipt recorded contemporaneously."
+}

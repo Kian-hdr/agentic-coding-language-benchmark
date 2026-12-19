@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+PORT=${RATTLE_PORT_ROOT:?set RATTLE_PORT_ROOT to pinned port checkout}
+if [[ $# -lt 2 || $# -gt 3 ]]; then echo 'usage: rattle-build SOURCE OUTPUT [dev|release]' >&2; exit 2; fi
+source_path=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+output_path=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
+profile=${3:-release}
+lib="$PORT/rattle/library"
+options=()
+if [[ "$profile" == release ]]; then options=(-O3); elif [[ "$profile" != dev ]]; then exit 2; fi
+exec "$PORT/build/rattle" build --unproved --target arm64-macos --crate-name app --output "$output_path" --threads 2 "${options[@]}" --library-crates core,os,access,heap,global,alloc,std \
+  "core=$lib/core/src/lib.rt" "os=$lib/os/src/lib.rt,core" "global=$lib/global/src/lib.rt,core" \
+  "access=$lib/access/src/lib.rt,core,os" "alloc=$lib/alloc/src/lib.rt,core,global" \
+  "heap=$lib/heap/src/lib.rt,core,os,access,alloc" "std=$lib/std/src/lib.rt,core,os,access,heap,global,alloc" \
+  "app=$source_path,core,os,std"

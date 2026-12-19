@@ -1,0 +1,37 @@
+pub fn run() {
+    let cases = [
+        (r#"{"op":"ledger","entries":[]}"#, r#"{"accounts":[],"accepted":0}"#),
+        (r#"{"op":"ledger","entries":[{"id":"a","account":" bank ","amount":5},{"id":"a","account":"","amount":99},{"id":"b","account":"bank","amount":-5},{"id":"c","account":" A\t","amount":2}]}"#, r#"{"accounts":[{"account":"A","balance":2,"count":1},{"account":"bank","balance":0,"count":2}],"accepted":3}"#),
+        (r#"{"op":"ledger","entries":[{"id":"x","account":"\t\n\r\u000b\u000c ","amount":0}]}"#, r#"{"error":"empty_account"}"#),
+        (r#"{"op":"ledger","entries":[{"id":"a","account":"x\"\\\u0001","amount":-2147483648}]}"#, r#"{"accounts":[{"account":"x\"\\\u0001","balance":-2147483648,"count":1}],"accepted":1}"#),
+        (r#"{"op":"topo","nodes":[],"edges":[]}"#, r#"{"order":[]}"#),
+        (r#"{"op":"topo","nodes":["z","b","a","c"],"edges":[["a","b"],["a","b"],["b","c"]]}"#, r#"{"order":["a","b","c","z"]}"#),
+        (r#"{"op":"topo","nodes":["b","a","c"],"edges":[["b","a"]]}"#, r#"{"order":["b","a","c"]}"#),
+        (r#"{"op":"topo","nodes":["a"],"edges":[["a","a"]]}"#, r#"{"error":"cycle"}"#),
+        (r#"{"op":"topo","nodes":["a","b"],"edges":[["a","b"],["b","a"],["x","a"]]}"#, r#"{"error":"unknown_node"}"#),
+        (r#"{"op":"topo","nodes":[],"edges":[["x","y"]]}"#, r#"{"error":"unknown_node"}"#),
+        (r#"{"op":"other"}"#, r#"{"error":"unknown_op"}"#),
+        (r#"{"op":"ledger","entries":[{"id":"\u0061","account":"\u0062ank","amount":4},{"id":"a","account":"","amount":9}]}"#, r#"{"accounts":[{"account":"bank","balance":4,"count":1}],"accepted":1}"#),
+        (r#"{"op":"ledger","entries":[{"id":"a","account":" \u00a0\ud83d\ude00 ","amount":1}]}"#, "{\"accounts\":[{\"account\":\" 😀\",\"balance\":1,\"count\":1}],\"accepted\":1}"),
+        (r#"{"op":"calc","expr":"\t\n\r\u000b\u000c + ( 7 ) / - 3"}"#, r#"{"value":-2}"#),
+        (r#"{"op":"calc","expr":"1--2+-3"}"#, r#"{"value":0}"#),
+        (r#"{"op":"calc","expr":"000123 + 0"}"#, r#"{"value":123}"#),
+        (r#"{"op":"calc","expr":"8/-3"}"#, r#"{"value":-2}"#),
+        (r#"{"op":"calc","expr":"-8/-3"}"#, r#"{"value":2}"#),
+        (r#"{"op":"calc","expr":"0/1"}"#, r#"{"value":0}"#),
+        (r#"{"op":"calc","expr":"-0"}"#, r#"{"value":0}"#),
+        (r#"{"op":"calc","expr":"1/-0"}"#, r#"{"error":"division_by_zero"}"#),
+        (r#"{"op":"calc","expr":"-(2 + 3) * 4 / 3"}"#, r#"{"value":-6}"#),
+        (r#"{"op":"calc","expr":" 1 + 2*3 - 8 / 3 "}"#, r#"{"value":5}"#),
+        (r#"{"op":"calc","expr":"20/3/2"}"#, r#"{"value":3}"#),
+        (r#"{"op":"calc","expr":"10-3-2"}"#, r#"{"value":5}"#),
+        (r#"{"op":"calc","expr":"--+-5 * -(-2)"}"#, r#"{"value":-10}"#),
+        (r#"{"op":"calc","expr":"-2147483648 / 1"}"#, r#"{"value":-2147483648}"#),
+        (r#"{"op":"calc","expr":"1/(3-3)"}"#, r#"{"error":"division_by_zero"}"#),
+    ];
+    let mut count = 0;
+    for (request, expected) in cases { assert_eq!(crate::execute(request), expected); count += 1; }
+    let bad = ["", " ", "+", "()", "1+", "*2", "(1", "1)", "2(3)", "1 2", "1.5", "2**3", "a", "1,2", "1\u{0}2", "(2+3))", "1//2", "1e2", "1%2", "2 +3", "1 + -", "(1)(2)", "[2]"];
+    for s in bad { assert_eq!(crate::calculate(s), r#"{"error":"syntax"}"#); count += 1; }
+    println!("{} tests passed", count);
+}

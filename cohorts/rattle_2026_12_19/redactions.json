@@ -1,0 +1,221 @@
+{
+  "path_transformations": [
+    {
+      "path": "authoring/deep/initial_deep/source/LANGUAGE.md",
+      "original_sha256": "e9a3e9dd471cac66bbf516f95555124ec15e382014071de9cf2e4b62059e2eb8",
+      "published_sha256": "4c7b0218944771b0274ba22c819ceed850e92f264ccf63dae74e97efcf181f37",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/deep/initial_deep/source/rattle-build",
+      "original_sha256": "3c77a742bcfaecde43a4b2c67772e2f5c5f02b35ae197965441f1cccbd9db466",
+      "published_sha256": "63adc5d0d4b9a43315d05cb7c0e97505cf52f3a57a76fa1bf41edcf87280560d",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/deep/maintenance/source/LANGUAGE.md",
+      "original_sha256": "e9a3e9dd471cac66bbf516f95555124ec15e382014071de9cf2e4b62059e2eb8",
+      "published_sha256": "4c7b0218944771b0274ba22c819ceed850e92f264ccf63dae74e97efcf181f37",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/deep/maintenance/source/rattle-build",
+      "original_sha256": "3c77a742bcfaecde43a4b2c67772e2f5c5f02b35ae197965441f1cccbd9db466",
+      "published_sha256": "63adc5d0d4b9a43315d05cb7c0e97505cf52f3a57a76fa1bf41edcf87280560d",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/deep/optimized/source/LANGUAGE.md",
+      "original_sha256": "e9a3e9dd471cac66bbf516f95555124ec15e382014071de9cf2e4b62059e2eb8",
+      "published_sha256": "4c7b0218944771b0274ba22c819ceed850e92f264ccf63dae74e97efcf181f37",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/deep/optimized/source/rattle-build",
+      "original_sha256": "3c77a742bcfaecde43a4b2c67772e2f5c5f02b35ae197965441f1cccbd9db466",
+      "published_sha256": "63adc5d0d4b9a43315d05cb7c0e97505cf52f3a57a76fa1bf41edcf87280560d",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/pilot1/extension/source/LANGUAGE.md",
+      "original_sha256": "e9a3e9dd471cac66bbf516f95555124ec15e382014071de9cf2e4b62059e2eb8",
+      "published_sha256": "4c7b0218944771b0274ba22c819ceed850e92f264ccf63dae74e97efcf181f37",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/pilot1/extension/source/rattle-build",
+      "original_sha256": "3c77a742bcfaecde43a4b2c67772e2f5c5f02b35ae197965441f1cccbd9db466",
+      "published_sha256": "63adc5d0d4b9a43315d05cb7c0e97505cf52f3a57a76fa1bf41edcf87280560d",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/pilot1/initial_pilot/source/LANGUAGE.md",
+      "original_sha256": "e9a3e9dd471cac66bbf516f95555124ec15e382014071de9cf2e4b62059e2eb8",
+      "published_sha256": "4c7b0218944771b0274ba22c819ceed850e92f264ccf63dae74e97efcf181f37",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/pilot1/initial_pilot/source/rattle-build",
+      "original_sha256": "3c77a742bcfaecde43a4b2c67772e2f5c5f02b35ae197965441f1cccbd9db466",
+      "published_sha256": "63adc5d0d4b9a43315d05cb7c0e97505cf52f3a57a76fa1bf41edcf87280560d",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/pilot2/extension/source/LANGUAGE.md",
+      "original_sha256": "e9a3e9dd471cac66bbf516f95555124ec15e382014071de9cf2e4b62059e2eb8",
+      "published_sha256": "4c7b0218944771b0274ba22c819ceed850e92f264ccf63dae74e97efcf181f37",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/pilot2/extension/source/rattle-build",
+      "original_sha256": "3c77a742bcfaecde43a4b2c67772e2f5c5f02b35ae197965441f1cccbd9db466",
+      "published_sha256": "63adc5d0d4b9a43315d05cb7c0e97505cf52f3a57a76fa1bf41edcf87280560d",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/pilot2/initial_pilot/source/LANGUAGE.md",
+      "original_sha256": "e9a3e9dd471cac66bbf516f95555124ec15e382014071de9cf2e4b62059e2eb8",
+      "published_sha256": "4c7b0218944771b0274ba22c819ceed850e92f264ccf63dae74e97efcf181f37",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "authoring/pilot2/initial_pilot/source/rattle-build",
+      "original_sha256": "3c77a742bcfaecde43a4b2c67772e2f5c5f02b35ae197965441f1cccbd9db466",
+      "published_sha256": "63adc5d0d4b9a43315d05cb7c0e97505cf52f3a57a76fa1bf41edcf87280560d",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "results/deep/initial_deep/perf.json",
+      "original_sha256": "51c3f0ae1ac78b3b1b48315acb129f83774bfef62c7406dc78f145e2ae2d991f",
+      "published_sha256": "4ef80aab3559df958cdf56fccfad2f21321a33817bcd3ac3a34a9cc94de29f73",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "results/deep/initial_deep/validate.json",
+      "original_sha256": "d7d1c84e35a9d4d4e323626011483392c163e58988429339c63996aeef716dd1",
+      "published_sha256": "31f4ff60d5ffe77503f9486cc7b739d3b30d6eb2bf29d0892c3b03d78343ba70",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "results/deep/maintenance/perf.json",
+      "original_sha256": "b03ac85dd33cbbc213cce7bf70808d4171c2d0faf030ded0936a783bb3e568d3",
+      "published_sha256": "15a83f33d7607a3aad5fc75b65e8ec952cc208c3bc246940b0c3f280e2ae50ee",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "results/deep/maintenance/validate.json",
+      "original_sha256": "55f8d6a5f3421ea5f10602a1e9bf67dd966c98ea246977d481aa2a9ab4b2127a",
+      "published_sha256": "45a6901386d7d90140695a617691d0a80b05070279b4f729e0aaf05c64d41993",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "results/deep/maintenance_holdout/validate.json",
+      "original_sha256": "2933071345cff1261481c84dda038cfbcfe256f92ca5337c7f90f5e8e9f5f47c",
+      "published_sha256": "35a300b87bef57a059c233a733b2d4fecfcadd50cd4dcd73b45675cfbf8513b1",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "results/deep/maintenance_long/long.json",
+      "original_sha256": "f8d58e66d295ce92f9385a8411cb51688f133e7cb4d8bb12dc8016af602293b8",
+      "published_sha256": "e5a5cfc369519d51c2197940eb0740b70fd023d81c0706967ed2e30a0dafae75",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "results/deep/optimized/perf.json",
+      "original_sha256": "775c8498459eb33702c52d8445597e8cfbe92acceb0d9b588849f68cd0df21af",
+      "published_sha256": "c54af302d37f1202465301fbb1f2d6f4ab3747efbc92fb22290eb98bf1e0ed16",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "results/deep/optimized/validate.json",
+      "original_sha256": "534f4c4eaaa1c54c2bb8fa046d30fb6f2fb8b5851dd6216550f45763e9fda50c",
+      "published_sha256": "f093846e80ee2edeae373d41355351beff45079e6ea07e2c36a6e1c61636bc04",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "protocol/author.py",
+      "original_sha256": "eb4adce9f0a43c9f45ae23dba5153358316a7aca9ab3a1351ec50ec605e684ff",
+      "published_sha256": "16326150283f19b08cc281005f8379b6e76ad28d14514fabc49f9b053c1a1ade",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "protocol/evaluate.py",
+      "original_sha256": "280eb30409425df7973d955b28db11d7c1a60abe26c4bfef0ae432424eb47952",
+      "published_sha256": "1e1781cdfc5e0f8dcf649693d2883a779e9e272ac79982f2b8de1c8307a9cfeb",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "protocol/pilot_probes.py",
+      "original_sha256": "3866e484cd0a99e9af4d9c8702ae63cebdf6ffb99e9054e1c5719b5fc02ad371",
+      "published_sha256": "e667cbd1b33a0c867865e149ca3bf4b8d74a0599715383f0b8404151edaf099b",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "protocol/assurance_runner.py",
+      "original_sha256": "e08f4491d77a4976a186c413fbc11fc557e8280f6cbd3f982c9e110aa07923ff",
+      "published_sha256": "25a530fa6a082ccea3c895637e692372f95bbf764abe2ec3df737f849ec42db9",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "protocol/packet.md",
+      "original_sha256": "e9a3e9dd471cac66bbf516f95555124ec15e382014071de9cf2e4b62059e2eb8",
+      "published_sha256": "4c7b0218944771b0274ba22c819ceed850e92f264ccf63dae74e97efcf181f37",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "preflight/rattle-build",
+      "original_sha256": "3c77a742bcfaecde43a4b2c67772e2f5c5f02b35ae197965441f1cccbd9db466",
+      "published_sha256": "63adc5d0d4b9a43315d05cb7c0e97505cf52f3a57a76fa1bf41edcf87280560d",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "assurance/logs/baseline_proof_warm_1.log",
+      "original_sha256": "ea987161dcf59970722e59888edfdd3b7098afe8b87927c899f47bd5f1b9678f",
+      "published_sha256": "d4ee3d42985eb6a2a0a10d8137b5497424c43278699e611708f59b6436d0faa9",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "assurance/logs/maintenance_proof_warm_2.log",
+      "original_sha256": "efcae345c81774d7b69d2701d693d09a729ab0509b205d43a546afaabd2b9a00",
+      "published_sha256": "ab87c28bf24fcdc86ed023c2db4080f79e5a759a416f025072804d733f6e854b",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "assurance/logs/baseline_proof_warm_2.log",
+      "original_sha256": "ea987161dcf59970722e59888edfdd3b7098afe8b87927c899f47bd5f1b9678f",
+      "published_sha256": "d4ee3d42985eb6a2a0a10d8137b5497424c43278699e611708f59b6436d0faa9",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "assurance/logs/maintenance_proof_warm_1.log",
+      "original_sha256": "efcae345c81774d7b69d2701d693d09a729ab0509b205d43a546afaabd2b9a00",
+      "published_sha256": "ab87c28bf24fcdc86ed023c2db4080f79e5a759a416f025072804d733f6e854b",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "assurance/logs/baseline_proof_cold_0.log",
+      "original_sha256": "ea987161dcf59970722e59888edfdd3b7098afe8b87927c899f47bd5f1b9678f",
+      "published_sha256": "d4ee3d42985eb6a2a0a10d8137b5497424c43278699e611708f59b6436d0faa9",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "assurance/logs/maintenance_proof_cold_0.log",
+      "original_sha256": "efcae345c81774d7b69d2701d693d09a729ab0509b205d43a546afaabd2b9a00",
+      "published_sha256": "ab87c28bf24fcdc86ed023c2db4080f79e5a759a416f025072804d733f6e854b",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "assurance/logs/maintenance_mutation.log",
+      "original_sha256": "af620b66ade39dcb8017be5aa8add8f8ad66fc390149177a4bf7ff0e8107dc99",
+      "published_sha256": "8d6d8ab7c4a6a6255fe74b772d18b81716508f7336bd5ce380cf392e803f319b",
+      "transformation": "local path substitution only"
+    },
+    {
+      "path": "assurance/logs/baseline_mutation.log",
+      "original_sha256": "0fac65e89d5da6b71ff50aeb39840a07eba757f5e493f862752132a1c7d2adb1",
+      "published_sha256": "c411717320614bf6e8d125574865cbd568b77819bb4143262cf9c2331679d483",
+      "transformation": "local path substitution only"
+    }
+  ],
+  "note": "Public text path substitutions only; private raw events and excluded binaries remain outside the repository. Source snapshots are the retained candidate source subset."
+}

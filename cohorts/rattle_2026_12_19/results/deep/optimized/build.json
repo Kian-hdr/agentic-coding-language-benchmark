@@ -1,0 +1,8 @@
+{
+  "stage": "optimized",
+  "success": true,
+  "exit_code": 0,
+  "seconds": 13.742,
+  "executable_bytes": 707280,
+  "executable_sha256": "2ad1272e012d620bb739e1c10c77c9bb043a4dfe660296107435d41c13943aa2"
+}

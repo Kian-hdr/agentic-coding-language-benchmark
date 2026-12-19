@@ -1,0 +1,118 @@
+{
+  "records": [
+    {
+      "label": "logic_cold",
+      "seconds": 9.039273,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "label": "logic_warm",
+      "seconds": 0.150273,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "label": "baseline_proof_cold_0",
+      "seconds": 2.042428,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "label": "baseline_proof_warm_1",
+      "seconds": 1.85654,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "label": "baseline_proof_warm_2",
+      "seconds": 1.782429,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "label": "baseline_mutation",
+      "seconds": 1.122426,
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "pass": true,
+      "expected_contract_failure": true
+    },
+    {
+      "label": "baseline_model",
+      "seconds": 0.519228,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true,
+      "all_declarations_admitted": true
+    },
+    {
+      "label": "baseline_native",
+      "seconds": 1.52406,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true,
+      "two_tests_passed": true
+    },
+    {
+      "label": "maintenance_proof_cold_0",
+      "seconds": 2.305221,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "label": "maintenance_proof_warm_1",
+      "seconds": 1.698527,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "label": "maintenance_proof_warm_2",
+      "seconds": 1.401059,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    {
+      "label": "maintenance_mutation",
+      "seconds": 1.020515,
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "pass": true,
+      "expected_contract_failure": true
+    },
+    {
+      "label": "maintenance_model",
+      "seconds": 0.376019,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true,
+      "all_declarations_admitted": true
+    },
+    {
+      "label": "maintenance_native",
+      "seconds": 0.940523,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true,
+      "two_tests_passed": true
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "all_passed": true,
+  "proof_cache_conditions": "Cold proof resets the program-specific output directory while reusing the port checked logic. Warm proofs reuse that directory. Separate logic cold/warm uses a new logic cache. Timings include launching the program and checker.",
+  "maintenance": "Require explicit approval for reads in addition to sends/spends, update spec and native harness, fix generated proof obligation. Baseline retained.",
+  "baseline_binary_sha256": "8f78fade6229b418a54f2152d34881405eba8cda6eb8d68e9703f14f27a6ea9d",
+  "baseline_theorem_sha256": "828d9928d2050ddadc6a8c3f535419410ae6d1642f7e213589635ec5beb3c396",
+  "maintenance_binary_sha256": "406986ca1b59b3697cda8dc4440e11f628f43a5bad345568388361fdf99fac8d",
+  "maintenance_theorem_sha256": "3a17bd91703cb225b0602a4c9bbf691641207123e05d2d6d8af08e894da2992b",
+  "report_markdown": "The prior authorization prototype checks tool scope, required approvals, allowed operations and integer budget reservation. We repeated the full formal proof and executable scenario harness, ran the deliberate approval-bypass change, checked the standalone model without cache, and tested the common policy implementation using a separate Rust-native compatibility suite. The change requires approval for reading as well as sending or spending. The Rattle contract and standalone AnTT spec were updated as a fixed requirement and the new generated proof obligation was discharged.\n\n| Check | Baseline | Maintenance |\n|---|---:|---:|\n| Cold program proof/check and native run (s) | 2.042 | 2.305 |\n| Warm program proof/check and native run (s, median of 2) | 1.819 | 1.550 |\n| Deliberate approval bypass rejected | yes | yes |\n| Standalone AnTT model | pass | pass |\n| Rust-native compatibility tests | pass | pass |\n\nThe separate cold logic setup took 9.039 s; warm logic setup took 0.150 s. The program cold measurement uses a fresh program-specific proof cache with the previously prepared toolchain logic. These are native Mac MIR/function-contract checks and observed ARM64 execution. They do not certify the ARM64 backend against a machine model."
+}

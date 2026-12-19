@@ -1,5 +1,7 @@
 # Limitations and interpretation boundaries
 
+The Rattle addition uses a separate December cohort alongside the original October results. The model alias and task budgets were retained, but the service backend, CLI and host state can change over time. Rattle's community ARM64 port is an experimental target and lacks complete machine-model verification of its native backend. General benchmark workloads use unproved release builds; formal assurance is demonstrated in the separate authorization policy experiment. See [Rattle results](RATTLE_RESULTS.md).
+
 ## Sampling and causal inference
 
 The deep phase contains **one generated application per language**. The pilot has two fresh starts per language on a different, smaller specification. Runtime repetitions sample execution variability of fixed programs, not model-authoring variation. Twenty runtime observations are not twenty independent programs. Task families share IO, JSON and aggregation characteristics. No population-level agent reliability rate, significance claim or universal language ranking is justified.

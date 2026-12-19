@@ -1,6 +1,6 @@
 # The tier list: choose by workload
 
-**Decision guide, October 27, 2026.** These are the maintainer's use-case recommendations informed by the benchmark and ecosystem research. They are not numerical benchmark scores, measured vendor-survival probabilities, or a universal ordering of language capability.
+**Decision guide, October 27, 2026, with a December 19 Rattle addition.** These are the maintainer's use-case recommendations informed by the benchmark and ecosystem research. They are not numerical benchmark scores, measured vendor-survival probabilities, or a universal ordering of language capability.
 
 [Back to overview](../README.md) · [Measured results](RESULTS.md) · [Visual guide](VISUAL_GUIDE.md) · [Sources](SOURCES.md)
 
@@ -17,6 +17,7 @@
 | **B: bounded pilot** | **MoonBit** | Isolated native/Wasm/JS modules | Substantial toolchain and low measured native RSS | Evolving APIs, compiler source/license/exit considerations and application qualification |
 | **B: bounded pilot** | **BAML** | Agent-oriented modules integrated into an existing host | Permissive source and host bridges; deep functional task passed | Higher measured CPU here; young general-purpose application tooling |
 | **D for primary production adoption** | **Zerolang** | Research sandbox | Interesting canonical-graph workflow | Incomplete final correctness, native backend friction and upstream experimental warning |
+| **B: bounded verification research** | **Rattle** | Experimental contract-proved components | The authorization proof workflow and complete task evaluation provide a concrete research starting point | Research preview and incomplete libraries; the community Mac backend lacks full formal machine-code verification. See [Rattle results](RATTLE_RESULTS.md). |
 
 **S** means preferred starting point within the stated workload, **A** a strong alternative whose fit depends on constraints, **B** an isolated experiment, and **D** avoid making it a long-lived production foundation on this evidence. No C-tier entry is forced into an otherwise unsupported category.
 

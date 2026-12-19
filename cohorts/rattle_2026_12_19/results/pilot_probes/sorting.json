@@ -1,0 +1,134 @@
+[
+  {
+    "trial": 1,
+    "op": "ledger",
+    "correct": true,
+    "expected": {
+      "accounts": [
+        {
+          "account": "a",
+          "balance": 1,
+          "count": 1
+        },
+        {
+          "account": "aa",
+          "balance": 1,
+          "count": 1
+        },
+        {
+          "account": "b",
+          "balance": 1,
+          "count": 1
+        }
+      ],
+      "accepted": 3
+    },
+    "actual": {
+      "accounts": [
+        {
+          "account": "a",
+          "balance": 1,
+          "count": 1
+        },
+        {
+          "account": "aa",
+          "balance": 1,
+          "count": 1
+        },
+        {
+          "account": "b",
+          "balance": 1,
+          "count": 1
+        }
+      ],
+      "accepted": 3
+    },
+    "exit_code": 0
+  },
+  {
+    "trial": 1,
+    "op": "topo",
+    "correct": true,
+    "expected": {
+      "order": [
+        "a",
+        "aa",
+        "b"
+      ]
+    },
+    "actual": {
+      "order": [
+        "a",
+        "aa",
+        "b"
+      ]
+    },
+    "exit_code": 0
+  },
+  {
+    "trial": 2,
+    "op": "ledger",
+    "correct": true,
+    "expected": {
+      "accounts": [
+        {
+          "account": "a",
+          "balance": 1,
+          "count": 1
+        },
+        {
+          "account": "aa",
+          "balance": 1,
+          "count": 1
+        },
+        {
+          "account": "b",
+          "balance": 1,
+          "count": 1
+        }
+      ],
+      "accepted": 3
+    },
+    "actual": {
+      "accounts": [
+        {
+          "account": "a",
+          "balance": 1,
+          "count": 1
+        },
+        {
+          "account": "aa",
+          "balance": 1,
+          "count": 1
+        },
+        {
+          "account": "b",
+          "balance": 1,
+          "count": 1
+        }
+      ],
+      "accepted": 3
+    },
+    "exit_code": 0
+  },
+  {
+    "trial": 2,
+    "op": "topo",
+    "correct": true,
+    "expected": {
+      "order": [
+        "a",
+        "aa",
+        "b"
+      ]
+    },
+    "actual": {
+      "order": [
+        "a",
+        "aa",
+        "b"
+      ]
+    },
+    "exit_code": 0
+  }
+]
